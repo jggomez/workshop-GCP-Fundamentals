@@ -45,6 +45,12 @@ workshop-gcp/
 ├── 11-ml-integrado-automl-vertex-ai/
 │   ├── teoria.md                                          # Playbook 11: Vertex AI, BigQuery ML, AutoML y Feature Store (offline y online)
 │   └── laboratorio.md                                     # Lab 11: ML con SQL — regresión, clasificación, clustering, Model Registry y AutoML guiado
+├── 12-mlops-pipelines-inferencia/
+│   ├── teoria.md                                          # Playbook 12: MLOps, KFP en Vertex AI Pipelines, inferencia por lotes y en línea, drift
+│   └── laboratorio.md                                     # Lab 12: pipeline KFP con puerta de calidad, endpoint en línea y detección de skew/drift
+├── 13-ia-generativa-model-garden-rag/
+│   ├── teoria.md                                          # Playbook 13: Model Garden (Gemini, Gemma), embeddings, Vector Search y RAG
+│   └── laboratorio.md                                     # Lab 13: RAG dentro de BigQuery con Gemini, embeddings y VECTOR_SEARCH
 └── tools/
     └── validate_labs.py                                   # Validador automático de los comandos gcloud de todos los laboratorios
 ```
@@ -56,9 +62,9 @@ Cada carpeta de módulo contiene dos archivos fundamentales:
 
 ---
 
-## Mapa del Curso (Clases 01 a 11 Completadas + Siguientes Módulos)
+## Mapa del Curso (Clases 01 a 13 Completadas + Siguientes Módulos)
 
-A continuación se presenta la ruta oficial del curso con los **11 módulos iniciales listos para dictar**:
+A continuación se presenta la ruta oficial del curso con los **13 módulos iniciales listos para dictar**:
 
 | Clase | Módulo / Tema | Enfoque Principal | Estado |
 | :--- | :--- | :--- | :--- |
@@ -73,7 +79,9 @@ A continuación se presenta la ruta oficial del curso con los **11 módulos inic
 | **09** | **[Almacenamiento Analítico con BigQuery](./09-almacenamiento-analitico-bigquery/)** | Arquitectura Dremel + Colossus, Capacitor, On-demand vs Editions, particionamiento, clusterización, Apache Iceberg, vistas autorizadas y materializadas | ✅ Disponible ([Teoría](./09-almacenamiento-analitico-bigquery/teoria.md) \| [Lab](./09-almacenamiento-analitico-bigquery/laboratorio.md) \| [Lab corto](./09-almacenamiento-analitico-bigquery/laboratorio-corto.md)) |
 | **10** | **[Ingesta en Tiempo Real con Pub/Sub y Dataflow](./10-ingesta-streaming-pubsub-dataflow/)** | Pub/Sub, Apache Beam, Dataflow streaming, salidas laterales, cuarentena (dead-letter), autocuración y Storage Write API | ✅ Disponible ([Teoría](./10-ingesta-streaming-pubsub-dataflow/teoria.md) \| [Lab](./10-ingesta-streaming-pubsub-dataflow/laboratorio.md)) |
 | **11** | **[Machine Learning Integrado y AutoML en Vertex AI](./11-ml-integrado-automl-vertex-ai/)** | BigQuery ML (regresión, clasificación, clustering), `TRANSFORM`, explicabilidad, Model Registry con versiones, AutoML y Feature Store | ✅ Disponible ([Teoría](./11-ml-integrado-automl-vertex-ai/teoria.md) \| [Lab](./11-ml-integrado-automl-vertex-ai/laboratorio.md)) |
-| **12–16** | **Módulos Avanzados y Especialización** | Balanceo Global/Cloud Armor, IA Generativa (Vertex AI) y Proyecto Final | Próximamente |
+| **12** | **[Pipelines de MLOps y Despliegue de Inferencia Escalable](./12-mlops-pipelines-inferencia/)** | Kubeflow Pipelines en Vertex AI, puerta de calidad, predicción por lotes vs. endpoints en línea, *skew* y *drift* | ✅ Disponible ([Teoría](./12-mlops-pipelines-inferencia/teoria.md) \| [Lab](./12-mlops-pipelines-inferencia/laboratorio.md)) |
+| **13** | **[IA Generativa y Vertex AI Model Garden](./13-ia-generativa-model-garden-rag/)** | Gemini y Gemma en Model Garden, embeddings, Vector Search y RAG en BigQuery | ✅ Disponible ([Teoría](./13-ia-generativa-model-garden-rag/teoria.md) \| [Lab](./13-ia-generativa-model-garden-rag/laboratorio.md)) |
+| **14–16** | **Módulos Avanzados y Especialización** | Balanceo Global/Cloud Armor y Proyecto Final | Próximamente |
 
 ---
 

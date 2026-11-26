@@ -56,6 +56,10 @@ VARS = dict(
     JOB_NAME="escudo-ingesta-lab10", JOB_ID="2026-11-12_00_00_00-123456789",
     BQ_LOCATION="US", DATASET="lab11_ml", MODELO_REGISTRY="clasificador-ingresos-lab11",
     DATASET_AUTOML="census_lab11", ID_AUTOML="1234567890",
+    BUCKET_PIPELINE=f"gs://{P}-pipelines-lab12", ENDPOINT_NOMBRE="endpoint-ingresos-lab12",
+    ENDPOINT_ID="1234567890123456789", SA_PIPELINE=f"sa-pipeline-lab12@{P}.iam.gserviceaccount.com",
+    DM="1234567890", CONEXION="conexion_lab13", SA_CONEXION=f"bqcx-1-abcd@gcp-sa-bigquery-condel.iam.gserviceaccount.com",
+    MODELO_TEXTO="gemini-3.5-flash", MODELO_EMBEDDINGS="gemini-embedding-001",
 )
 
 
