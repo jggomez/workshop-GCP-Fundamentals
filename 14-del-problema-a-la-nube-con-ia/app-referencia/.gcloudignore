@@ -1,0 +1,14 @@
+# Solo se sube lo que necesita el servicio: backend/, frontend/ y los archivos de arranque
+.gcloudignore
+.git
+.venv/
+__pycache__/
+.pytest_cache/
+.claude/
+tests/
+ingesta/
+infra/
+docs/
+*.md
+requirements-dev.txt
+pytest.ini

@@ -56,8 +56,7 @@ workshop-gcp/
 │   ├── laboratorio.md                                     # Lab 14: el Asistente del curso, diseñado por ti, construido con Claude Code y verificado con evidencia
 │   ├── spec.md                                            # Especificación (contrato) que recibe el agente de IA
 │   ├── DESIGN.md                                          # Diseño de la interfaz (formato DESIGN.md: tokens + componentes y estados)
-│   ├── base-rag/                                          # Script que recrea la base RAG del Lab 13
-│   └── app-referencia/                                    # App de referencia (FastAPI + pruebas) para el plan B
+│   └── app-referencia/                                    # Plan B: backend/, frontend/, ingesta/, infra/ y tests/
 └── tools/
     └── validate_labs.py                                   # Validador automático de los comandos gcloud de todos los laboratorios
 ```
@@ -88,7 +87,7 @@ A continuación se presenta la ruta oficial del curso con los **14 módulos inic
 | **11** | **[Machine Learning Integrado y AutoML en Vertex AI](./11-ml-integrado-automl-vertex-ai/)** | BigQuery ML (regresión, clasificación, clustering), `TRANSFORM`, explicabilidad, Model Registry con versiones, AutoML y Feature Store | ✅ Disponible ([Teoría](./11-ml-integrado-automl-vertex-ai/teoria.md) \| [Lab](./11-ml-integrado-automl-vertex-ai/laboratorio.md)) |
 | **12** | **[Pipelines de MLOps y Despliegue de Inferencia Escalable](./12-mlops-pipelines-inferencia/)** | Kubeflow Pipelines en Vertex AI, puerta de calidad, predicción por lotes vs. endpoints en línea, *skew* y *drift* | ✅ Disponible ([Teoría](./12-mlops-pipelines-inferencia/teoria.md) \| [Lab](./12-mlops-pipelines-inferencia/laboratorio.md)) |
 | **13** | **[IA Generativa y Vertex AI Model Garden](./13-ia-generativa-model-garden-rag/)** | Gemini y Gemma en Model Garden, embeddings, Vector Search y RAG en BigQuery | ✅ Disponible ([Teoría](./13-ia-generativa-model-garden-rag/teoria.md) \| [Lab](./13-ia-generativa-model-garden-rag/laboratorio.md)) |
-| **14** | **[Del Problema a la Nube con IA](./14-del-problema-a-la-nube-con-ia/)** | Requisitos, tabla de decisiones de arquitectura, estimación de costos, especificación, construcción con Claude Code (`senior-dev` + `google/skills`) y verificación con evidencia | ✅ Disponible ([Teoría](./14-del-problema-a-la-nube-con-ia/teoria.md) \| [Lab](./14-del-problema-a-la-nube-con-ia/laboratorio.md)) |
+| **14** | **[Del Problema a la Nube con IA](./14-del-problema-a-la-nube-con-ia/)** | Historias de usuario, restricciones y atributos de calidad, decisiones de arquitectura (ADR), estimación de costos, especificación, construcción desde cero con Claude Code (`senior-dev` + `google/skills`) y verificación con evidencia | ✅ Disponible ([Teoría](./14-del-problema-a-la-nube-con-ia/teoria.md) \| [Lab](./14-del-problema-a-la-nube-con-ia/laboratorio.md)) |
 | **15–16** | **Módulos Avanzados y Especialización** | Balanceo Global/Cloud Armor y Proyecto Final | Próximamente |
 
 ---

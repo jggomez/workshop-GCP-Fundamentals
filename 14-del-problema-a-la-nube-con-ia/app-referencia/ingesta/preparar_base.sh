@@ -1,10 +1,12 @@
 #!/bin/bash
-# Recrea en un solo paso la base de conocimiento del Lab 13 (RAG en BigQuery) para el Asistente del curso.
-# Uso (desde la raíz del repositorio clonado): ./14-del-problema-a-la-nube-con-ia/base-rag/preparar_base.sh
+# Ingesta (HU-05): crea la base de conocimiento del asistente en BigQuery a partir de los teoria.md del curso.
+# Es idempotente: se puede volver a ejecutar cuando cambie el material.
+# Uso: ./ingesta/preparar_base.sh [carpeta del curso]   (por defecto ~/workshop-gcp/lab14/curso)
 set -euo pipefail
 source ~/workshop-gcp/lab14/env.sh
 AQUI="$(cd "$(dirname "$0")" && pwd)"
-REPO="$(cd "$AQUI/../.." && pwd)"
+REPO="${1:-$HOME/workshop-gcp/lab14/curso}"
+cd "$(mktemp -d)"
 
 echo "1/5 APIs, dataset y conexión de BigQuery hacia Vertex AI"
 gcloud services enable bigquery.googleapis.com bigqueryconnection.googleapis.com aiplatform.googleapis.com > /dev/null

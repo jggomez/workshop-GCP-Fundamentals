@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente del Curso de Google Cloud</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <div class="marca">
+    <div class="logo" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5H7z"/><path d="M12 10.5l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9z" fill="#fff" stroke="none"/></svg>
+    </div>
+    <div>
+      <h1>Asistente del Curso de Google Cloud</h1>
+      <p class="sub">14 módulos · respuestas con fuentes · solo con el material del curso</p>
+    </div>
+    <button class="nueva" id="nueva" type="button" hidden aria-label="Nueva conversación">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span class="texto-boton">Nueva conversación</span>
+    </button>
+  </div>
+</header>
+
+<main id="desplazable">
+  <div class="conversacion" id="salida" aria-live="polite">
+    <section class="bienvenida" id="bienvenida">
+      <h2>¿Qué quieres repasar hoy?</h2>
+      <p>Pregúntame lo que quieras de los 14 módulos. Te respondo con el material del curso, te digo dónde estudiarlo y recuerdo la conversación, así que puedes hacer preguntas de seguimiento.</p>
+      <div class="sugerencias">
+        <button class="sugerencia" type="button" data-pregunta="¿Cuál es la diferencia entre una región y una zona?"><span aria-hidden="true">🌎</span>¿Cuál es la diferencia entre una región y una zona?</button>
+        <button class="sugerencia" type="button" data-pregunta="¿Cuándo conviene usar Cloud Run en lugar de GKE?"><span aria-hidden="true">🚀</span>¿Cuándo conviene usar Cloud Run en lugar de GKE?</button>
+        <button class="sugerencia" type="button" data-pregunta="¿Cómo evito que me cobren por recursos que ya no uso?"><span aria-hidden="true">💰</span>¿Cómo evito que me cobren por recursos que ya no uso?</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <form id="formulario">
+    <input id="mensaje" maxlength="500" autocomplete="off" placeholder="Escribe tu pregunta o salúdame..." required aria-label="Tu mensaje">
+    <button id="enviar" type="submit">
+      <span class="texto-boton">Enviar</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </form>
+  <p class="nota">Las respuestas las genera IA a partir del material del curso: verifica en el módulo citado.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ---
 name: "Asistente del Curso de Google Cloud"
-version: "1.0.0"
+version: "1.1.0"
 colors:
   primary: "#2F6BFF"
   primary_2: "#7B4DFF"
@@ -50,6 +50,11 @@ components:
     color: "#FFFFFF"
     radius: "{rounded.md}"
     min_height: "46px"
+  button_secondary:
+    background: "{colors.surface}"
+    border: "1px solid {colors.border}"
+    radius: "{rounded.md}"
+    min_height: "44px"
   input_bar:
     background: "{colors.surface}"
     border: "1px solid {colors.border}"
@@ -76,7 +81,7 @@ components:
 # DESIGN.md — Asistente del Curso de Google Cloud
 
 ## Overview
-Un chat moderno, claro y amable para estudiantes: **una sola pantalla** con encabezado, conversación y una barra de pregunta fija abajo. Transmite confianza (cada respuesta muestra sus fuentes) y rapidez (indicador de "escribiendo"). Todo en español. HTML, CSS y JavaScript en **un solo archivo**, sin frameworks de frontend ni librerías externas.
+Un chat moderno, claro y amable para estudiantes: **una sola pantalla** con encabezado, conversación y una barra de mensaje fija abajo. Se siente como hablar con un tutor: saluda, recuerda la conversación y acepta preguntas de seguimiento. Transmite confianza (cada respuesta del curso muestra sus fuentes) y rapidez (indicador de "escribiendo"). Todo en español. Tres archivos en `frontend/` (`index.html`, `estilos.css`, `app.js`), sin frameworks de frontend, sin compilación y sin librerías externas.
 
 ## Colors
 Fondo con un brillo radial suave (`{colors.background_glow}` arriba, `{colors.background}` abajo). La identidad es el degradado azul-violeta (`{components.gradient_brand}`): se usa en el logo, el botón de enviar y las burbujas del estudiante. Las superficies son blancas con borde fino. **Modo oscuro** automático con `prefers-color-scheme: dark`, cambiando a los tokens `dark_*`. Contraste WCAG AA (≥ 4.5:1) en todo el texto.
@@ -85,7 +90,7 @@ Fondo con un brillo radial suave (`{colors.background_glow}` arriba, `{colors.ba
 `font_sans` del sistema (sin descargar fuentes). Título del encabezado `h1`; título de bienvenida `h2`; respuestas en `body` con interlineado amplio (1.55) para leer cómodo; etiquetas de fuentes y tiempos en `caption`. Código en línea con `font_mono` sobre `{colors.code}`.
 
 ## Layout
-Columna central de **máximo 820px**, con márgenes de `{spacing.md}` en móvil. Estructura vertical: encabezado (logo + título + subtítulo) → área de conversación con scroll propio → pie fijo con la barra de pregunta y una nota corta. Sin scroll horizontal en ningún ancho (375, 768, 1280 y 1920 px). En pantallas < 520px el botón muestra solo el ícono de flecha.
+Columna central de **máximo 820px**, con márgenes de `{spacing.md}` en móvil. Estructura vertical: encabezado (logo + título + subtítulo, y a la derecha el botón "Nueva conversación") → área de conversación con scroll propio → pie fijo con la barra de mensaje y una nota corta. Sin scroll horizontal en ningún ancho (375, 768, 1280 y 1920 px). En pantallas < 520px los botones muestran solo su ícono.
 
 ## Elevation & Depth
 Sombra suave (`0 8px 30px rgba(28,44,92,.08)`) en la tarjeta de bienvenida, la burbuja del asistente y la barra de pregunta. Las burbujas del estudiante y el botón tienen una sombra tenue del color del degradado. Nada de bordes gruesos.
@@ -94,14 +99,14 @@ Sombra suave (`0 8px 30px rgba(28,44,92,.08)`) en la tarjeta de bienvenida, la b
 Esquinas redondeadas generosas: burbujas `{rounded.lg}` con la esquina del lado del emisor más cerrada (`{rounded.sm}`), tarjeta de bienvenida `{rounded.xl}`, botones e input `{rounded.md}`, etiquetas de fuentes `{rounded.full}` (píldoras). Logo y avatar: cuadrado redondeado con un ícono de nube en SVG en línea.
 
 ## Components
-- **Encabezado**: logo (degradado + nube SVG), título "Asistente del Curso de Google Cloud" y subtítulo "14 módulos · respuestas con fuentes · solo con el material del curso".
-- **Bienvenida** (estado vacío): tarjeta con "¿Qué quieres repasar hoy?", una frase de ayuda y **3 preguntas de ejemplo** como tarjetas clicables con emoji (🌎 región vs. zona, 🚀 Cloud Run vs. GKE, 💰 evitar cobros). Al hacer clic se envía la pregunta. Desaparece con la primera pregunta.
+- **Encabezado**: logo (degradado + nube SVG), título "Asistente del Curso de Google Cloud", subtítulo "14 módulos · respuestas con fuentes · solo con el material del curso" y botón **"Nueva conversación"** (`button_secondary`, ícono +), visible solo cuando hay mensajes: borra la conversación y vuelve a la bienvenida.
+- **Bienvenida** (estado vacío): tarjeta con "¿Qué quieres repasar hoy?", una frase que invita a preguntar y avisa que recuerda la conversación, y **3 preguntas de ejemplo** como tarjetas clicables con emoji (🌎 región vs. zona, 🚀 Cloud Run vs. GKE, 💰 evitar cobros). Al hacer clic se envía la pregunta. Se oculta con el primer mensaje.
 - **Burbuja del estudiante**: a la derecha, `bubble_user`.
-- **Burbuja del asistente**: a la izquierda, con avatar; la respuesta se muestra con **viñetas como lista** y negritas, cursivas y código interpretados (nunca asteriscos visibles). La línea final de citas `[Módulo ...]` no se repite, porque las fuentes van como **píldoras** (`source_chip`: "**Módulo 05** · título de la sección") seguidas del tiempo ("3.2 s").
-- **Estados**: *cargando* (tres puntos animados + "Buscando en el material...", botón deshabilitado); *sin información* (texto en gris e itálica, sin fuentes); *error* (borde `{colors.error}` y mensaje en español); *validación* ("Escribe tu pregunta (entre 3 y 500 caracteres).").
-- **Barra de pregunta**: input sin borde dentro de `input_bar` + `button_primary` "Preguntar" con flecha. Debajo, la nota "Las respuestas las genera IA a partir del material del curso: verifica en el módulo citado."
+- **Burbuja del asistente**: a la izquierda, con avatar. Si `tipo` es `curso`: **viñetas como lista** con negritas, cursivas y código interpretados (nunca asteriscos visibles); la línea final de citas `[Módulo ...]` no se repite, porque las fuentes van como **píldoras** (`source_chip`: "**Módulo 05** · título de la sección") seguidas del tiempo ("3.2 s"). Si es `conversacion` (saludo, gracias): párrafos normales, sin píldoras. Si es `sin_informacion`: texto en gris e itálica, sin fuentes.
+- **Estados**: *cargando* (tres puntos animados + "Buscando en el material...", botón deshabilitado); *error* (borde `{colors.error}` y mensaje en español; la conversación anterior se conserva y se puede reintentar); *validación* ("Escribe un mensaje (máximo 500 caracteres).").
+- **Barra de mensaje**: input sin borde dentro de `input_bar`, con el texto de ayuda "Escribe tu pregunta o salúdame...", y `button_primary` "Enviar" con flecha. Debajo, la nota "Las respuestas las genera IA a partir del material del curso: verifica en el módulo citado."
 
 ## Do's and Don'ts
 - **Do**: usar los tokens, animaciones sutiles (aparecer, puntos) que se desactiven con `prefers-reduced-motion`, foco visible en el input, objetivos táctiles ≥ 44px, y desplazar al último mensaje.
-- **Do**: construir el contenido con `textContent` y `createElement` (la respuesta viene de un modelo de IA: **nunca** `innerHTML` con ese texto).
-- **Don't**: usar logos o marcas de Google, fuentes o scripts externos, frameworks de frontend, ni guardar la conversación (se ve mientras la página está abierta).
+- **Do**: construir el contenido con `textContent` y `createElement` (la respuesta viene de un modelo de IA: **nunca** `innerHTML` con ese texto). Guardar la conversación **solo en memoria** y enviar al backend los últimos 6 mensajes con cada pregunta.
+- **Don't**: usar logos o marcas de Google, fuentes o scripts externos, frameworks de frontend, ni guardar la conversación en `localStorage`, cookies o el servidor (se pierde al recargar, a propósito).

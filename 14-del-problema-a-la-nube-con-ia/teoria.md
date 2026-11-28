@@ -8,7 +8,7 @@ Este módulo cierra el curso con el método completo que usa un arquitecto:
 
 ```mermaid
 flowchart LR
-    P["1️⃣ Problema\n¿qué duele y a quién?"] --> R["2️⃣ Requisitos\nfuncionales y no funcionales"]
+    P["1️⃣ Problema\n¿qué duele y a quién?"] --> R["2️⃣ Requisitos\nhistorias, restricciones\ny atributos de calidad"]
     R --> A["3️⃣ Arquitectura\nun servicio por necesidad"]
     A --> C["4️⃣ Costos\nsupuestos y estimación"]
     C -->|"¿Se pasa del presupuesto?"| A
@@ -29,14 +29,44 @@ El error más común es empezar por la tecnología ("usemos Kubernetes y un LLM"
 - **¿Cómo sabremos que funcionó?** Una métrica o un comportamiento observable.
 - **¿Qué restricciones hay?** Presupuesto, plazos, datos sensibles, equipo disponible para operarlo.
 
-### 2.1. Requisitos Funcionales y No Funcionales
+### 2.1. Historias de Usuario y Criterios de Aceptación
+Los requisitos funcionales (**qué** hace el sistema) se escriben como **historias de usuario**: quién necesita qué y para qué.
 
-| Tipo | Qué describe | Ejemplos |
+```text
+HU-03. No inventar.
+Como docente, quiero que el asistente diga cuándo el material no tiene la respuesta,
+para que nadie estudie información inventada.
+  CA-06: Dado que pregunto "¿Quién ganó el mundial de 2022?",
+         cuando el asistente responde,
+         entonces dice exactamente "No encuentro esa información en el material del curso." y no muestra fuentes.
+```
+
+- La historia habla del **usuario y su objetivo**, nunca de la tecnología ("como estudiante quiero un endpoint REST" no es una historia).
+- Los **criterios de aceptación** (*Dado / Cuando / Entonces*) la vuelven verificable: son las pruebas que dirán si está terminada.
+- Una buena historia cumple **INVEST**: independiente, negociable, valiosa, estimable, pequeña (*small*) y verificable (*testable*).
+
+### 2.2. Restricciones y Atributos de Calidad
+Los requisitos no funcionales son de dos tipos distintos, y conviene separarlos:
+
+| Tipo | Qué es | Se... | Ejemplos |
+| :--- | :--- | :--- | :--- |
+| **Restricción** | Una decisión que ya viene tomada desde fuera | **Cumple**: no se negocia ni se diseña | Presupuesto menor a $5/mes, "sin servidores que administrar", región, lenguaje del equipo, normativa de datos |
+| **Atributo de calidad** | **Qué tan bien** debe comportarse el sistema | **Diseña y mide** | Latencia, escalabilidad, disponibilidad, seguridad, costo, observabilidad, mantenibilidad |
+
+Un atributo de calidad se escribe como un **escenario medible**: un estímulo, la respuesta esperada y una medida. "Que sea rápido" no se puede verificar; "con el servicio activo, un mensaje se responde en menos de 8 s" sí.
+
+| Atributo | Escenario de ejemplo | Decisiones que suele mover |
 | :--- | :--- | :--- |
-| **Funcionales (RF)** | **Qué** hace el sistema | "Responde preguntas citando el módulo", "rechaza preguntas vacías" |
-| **No funcionales (RNF)** | **Cómo de bien** lo hace: las *cualidades* | Latencia menor a 8 s, costo menor a $5/mes, mínimo privilegio, cero servidores que administrar |
+| **Latencia** | Un mensaje se responde en < 8 s | Tamaño del modelo, viajes de red, región |
+| **Escalabilidad** | 20 usuarios a la vez → 0 errores | Servicios **sin estado**, autoescalado, cuotas del servicio de datos |
+| **Disponibilidad** | 99 % mensual; tras un arranque en frío, < 15 s | Servicios administrados, regiones, manejo de errores y reintentos |
+| **Seguridad** | Una entrada maliciosa se trata como texto | Parámetros, mínimo privilegio, qué queda público |
+| **Costo** | El gasto tiene techo si alguien abusa | Escalado a cero, límites de instancias, modelo elegido |
 
-Los no funcionales son los que **eligen los servicios**. Dos sistemas con los mismos RF pueden tener arquitecturas totalmente distintas si uno necesita 50 ms de latencia y el otro aguanta 5 segundos.
+Las **restricciones descartan** opciones y los **atributos de calidad eligen** entre las que quedan. Dos sistemas con las mismas historias pueden tener arquitecturas totalmente distintas si uno necesita 50 ms de latencia y el otro aguanta 5 segundos.
+
+> [!TIP]
+> Los atributos compiten entre sí (*trade-offs*): más memoria de la conversación mejora la experiencia pero sube el costo por mensaje; más instancias mejoran la escalabilidad pero quitan el techo de costo. Decidir es elegir cuál pesa más **para este problema**, y dejarlo escrito.
 
 ---
 
@@ -55,16 +85,19 @@ Cada servicio debe responder a una necesidad concreta. Para cada decisión, comp
 
 Estos criterios vienen del **Google Cloud Well-Architected Framework**, que organiza las buenas prácticas en seis pilares: excelencia operativa, seguridad, confiabilidad, optimización de costos, eficiencia del rendimiento y sostenibilidad.
 
+Una decisión que suele pasar desapercibida es **dónde vive el estado** (la sesión, el carrito, la conversación). Un servicio **sin estado**, donde cada petición trae lo que necesita o el estado vive en una base de datos administrada, escala agregando instancias y sobrevive al escalado a cero. Uno que guarda el estado en su memoria lo pierde al reiniciarse y no se puede repartir entre instancias.
+
 ### 3.1. Registrar las Decisiones (ADR)
-Un **ADR** (*Architecture Decision Record*) es una nota corta que deja escrito **qué se decidió, por qué y qué se descartó**. Dentro de seis meses, alguien preguntará "¿por qué no usamos Vertex Vector Search?", y el ADR responde sin depender de la memoria de nadie:
+Un **ADR** (*Architecture Decision Record*) es una nota corta que deja escrito **qué se decidió, por qué, qué se descartó y cuándo habría que revisarlo**. Dentro de seis meses, alguien preguntará "¿por qué no usamos Vertex Vector Search?", y el ADR responde sin depender de la memoria de nadie:
 
 ```text
 Decisión: Búsqueda vectorial con VECTOR_SEARCH de BigQuery.
 Contexto: ~200 fragmentos, pocas consultas por minuto, los datos ya viven en BigQuery.
 Alternativas: Vertex AI Vector Search (índice con nodos encendidos, cobra por hora),
               AlloyDB con pgvector (una base de datos más que operar).
-Consecuencia: Cero infraestructura nueva y costo por consulta. Si llegamos a millones de
-              vectores o se necesitan latencias de milisegundos, se revisa esta decisión.
+La guían:     R-02 (presupuesto), AQ-1 (latencia < 8 s).
+Consecuencia: Cero infraestructura nueva y costo por consulta.
+Revisar si:   Llegamos a millones de vectores o se necesitan latencias de milisegundos.
 ```
 
 ---
@@ -91,12 +124,15 @@ Un agente de IA hace **exactamente** lo que entiende de tu pedido. Si el pedido 
 
 | Sección | Por qué importa con un agente |
 | :--- | :--- |
-| **Problema** | Le da contexto para decidir los detalles pequeños |
+| **Problema y usuarios** | Le da contexto para decidir los detalles pequeños |
+| **Historias de usuario con criterios de aceptación** | Dicen qué construir y son las pruebas que dirán si terminó y si lo hizo bien |
+| **Restricciones** | Seguridad, presupuesto y tecnologías permitidas **como reglas**, no como deseos |
+| **Atributos de calidad** | Escenarios medibles que el agente debe cumplir y que tú vas a medir |
 | **Arquitectura decidida** | Evita que elija otros servicios "porque le parecen mejores" |
-| **Alcance y fuera de alcance** | Evita que agregue funciones que nadie pidió (y que hay que mantener) |
 | **Contratos** | Rutas, formatos de entrada y salida, nombres de recursos |
-| **Requisitos no funcionales** | Seguridad, latencia y límites de costo **como reglas**, no como deseos |
-| **Criterios de aceptación** | Pruebas verificables: así sabes cuándo terminó y si lo hizo bien |
+| **Estructura del proyecto** | Qué va en cada carpeta (`backend/`, `frontend/`, `infra/`...). Sin ella, el agente suele dejar todo en pocos archivos enormes, difíciles de revisar |
+| **Fuera de alcance** | Evita que agregue funciones que nadie pidió (y que hay que mantener) |
+| **Definición de terminado** | Cómo se verifica cada criterio contra el sistema desplegado |
 | **Diseño de la interfaz (`DESIGN.md`)** | Sin él, el agente inventa una interfaz distinta cada vez. El formato abierto `DESIGN.md` de Google (tokens de color, tipografía y espaciado en YAML + secciones de componentes y estados) le da un diseño concreto y verificable |
 
 Este enfoque se conoce como **desarrollo guiado por especificaciones** (*spec-driven development*): la especificación es el artefacto principal y el código se deriva de ella.
@@ -133,21 +169,23 @@ Este enfoque se conoce como **desarrollo guiado por especificaciones** (*spec-dr
 
 ## 7. Verificar: Evidencia, No Opiniones
 
-"El agente dice que terminó" no es una verificación. Se verifica en tres dimensiones, **contra el servicio desplegado**:
+"El agente dice que terminó" no es una verificación. Se verifica **contra el servicio desplegado**:
 
 | Dimensión | Cómo | Ejemplo |
 | :--- | :--- | :--- |
-| **Funcional** | Ejecutar cada criterio de aceptación | `curl` a la URL con una pregunta del curso y una fuera del tema |
+| **Funcional** | Ejecutar cada criterio de aceptación | `curl` a la URL con una pregunta del curso, un seguimiento y una fuera del tema |
+| **Atributos de calidad** | Medir cada escenario, no suponerlo | 20 peticiones simultáneas; tiempo de respuesta; arranque en frío |
 | **Seguridad** | Auditar identidades y exposición | Roles reales de la cuenta de servicio; qué es público y qué no |
 | **Costo** | Medir y comparar con la estimación | Bytes facturados en `INFORMATION_SCHEMA.JOBS`, tokens, reporte de facturación |
 
-Si algo no cumple, vuelve a la especificación: ¿estaba claro el criterio? ¿Hay que corregir el código o el diseño?
+Medir encuentra lo que el diseño no ve. Por ejemplo, un cuello de botella que no está en tu código sino en la **cuota** de un servicio administrado. Si algo no cumple, vuelve a la especificación: ¿estaba claro el criterio? ¿Hay que corregir el código o el diseño?
 
 ---
 
 ## 8. Referencias Oficiales
 
 - **Google Cloud Well-Architected Framework**: [https://cloud.google.com/architecture/framework](https://cloud.google.com/architecture/framework)
+- **Cuotas y límites de BigQuery**: [https://docs.cloud.google.com/bigquery/quotas](https://docs.cloud.google.com/bigquery/quotas)
 - **Calculadora de precios de Google Cloud**: [https://cloud.google.com/products/calculator](https://cloud.google.com/products/calculator)
 - **Presupuestos y alertas de facturación**: [https://docs.cloud.google.com/billing/docs/how-to/budgets](https://docs.cloud.google.com/billing/docs/how-to/budgets)
 - **Desplegar en Cloud Run desde el código fuente**: [https://docs.cloud.google.com/run/docs/deploying-source-code](https://docs.cloud.google.com/run/docs/deploying-source-code)
