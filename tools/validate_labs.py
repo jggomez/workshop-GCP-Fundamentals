@@ -60,6 +60,8 @@ VARS = dict(
     ENDPOINT_ID="1234567890123456789", SA_PIPELINE=f"sa-pipeline-lab12@{P}.iam.gserviceaccount.com",
     DM="1234567890", CONEXION="conexion_lab13", SA_CONEXION=f"bqcx-1-abcd@gcp-sa-bigquery-condel.iam.gserviceaccount.com",
     MODELO_TEXTO="gemini-3.5-flash", MODELO_EMBEDDINGS="gemini-embedding-001",
+    SERVICIO="asistente-curso", SA_APP=f"sa-asistente-lab14@{P}.iam.gserviceaccount.com",
+    SA_BUILD=f"sa-build-lab14@{P}.iam.gserviceaccount.com", URL="https://asistente-curso-abc-uc.a.run.app",
 )
 
 
